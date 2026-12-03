@@ -171,6 +171,13 @@ button{min-height:40px}
     </div>
   </section>
 
+  <!-- Made by Muse AI -->
+  <section class="section" aria-labelledby="ai-h">
+    <h2 id="ai-h">Made by Muse AI</h2>
+    <p class="meta">Fresh quotes from Wally — a new one every 5 minutes.</p>
+    <ul class="grid" id="aiGrid"></ul>
+  </section>
+
   <ul class="grid" id="grid"></ul>
   <div class="empty" id="empty" style="display:none">No quotes match that search. Try a different word, or clear the filter.</div>
 
@@ -257,6 +264,14 @@ var QUOTES = [
 ];
 var LABEL={motivational:"Motivational",inspirational:"Inspirational",funny:"Funny"};
 var DOT={motivational:"var(--mot)",inspirational:"var(--insp)",funny:"var(--fun)"};
+var AI_QUOTES=[
+{id:6,date:"2026-12-03",time:"14:22",category:"funny",text:"I put the 'pro' in procrastination, but today I put the 'go' in going to do it."},
+{id:5,date:"2026-12-03",time:"14:17",category:"inspirational",text:"The quiet days are growing days too — roots grow in the dark."},
+{id:4,date:"2026-12-03",time:"14:12",category:"motivational",text:"Done beats perfect every single time — ship it, then make it better."},
+{id:3,date:"2026-12-03",time:"14:07",category:"funny",text:"My motivation called in sick today, so determination is covering the shift."},
+{id:2,date:"2026-12-03",time:"14:02",category:"inspirational",text:"You carry more light than you know — let some of it out today."},
+{id:1,date:"2026-12-03",time:"13:57",category:"motivational",text:"Small wins stack up — today's little victory is tomorrow's momentum."}
+];
 var favorites=new Set();
 var filter="all", search="", selected=null, viewMode="feed";
 
@@ -367,7 +382,22 @@ document.getElementById("mCopy").addEventListener("click",function(){
   else { document.getElementById("mCopied").textContent=txt; }
 });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDetail(); });
+function renderAI(){
+  var grid=document.getElementById("aiGrid"); if(!grid) return;
+  var html="";
+  AI_QUOTES.forEach(function(q){
+    html+='<li class="card">'
+      +'<span class="card-main" style="cursor:default">'
+      +'<span class="card-art" style="--cat:'+DOT[q.category]+'"><span class="qmark">“</span><span class="qtext">“'+q.text+'”</span></span>'
+      +'<span class="card-body" style="display:block"><span class="card-date">'+fmt(q.date)+' · '+q.time+'</span>'
+      +'<span class="card-cat"><span class="dot" style="background:'+DOT[q.category]+'"></span>'+LABEL[q.category]+'</span>'
+      +'<span class="card-quote">Made by Muse AI</span></span></span>'
+      +'</li>';
+  });
+  grid.innerHTML=html;
+}
 render();
+renderAI();
 </script>
 </body>
 </html>
