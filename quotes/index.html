@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fdfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Daily Quotes by Thomas Pelletier — 28 quote cards from Nov 16 to Dec 3, 2026. Motivational, inspirational and funny, with feed and story artwork.">
+<meta name="description" content="Daily Quotes by Thomas Pelletier — 28 quotes from Nov 16 to Dec 3, 2026. Motivational, inspirational and funny, shown as text cards.">
 <link rel="icon" href="data:,">
 <title>Quotes — Daily Quotes by Thomas</title>
 <style>
@@ -41,6 +41,9 @@ button{min-height:40px}
 @media(min-width:760px){.hero{grid-template-columns:1.05fr .95fr;align-items:center;gap:28px}}
 .hero-img{border-radius:22px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:var(--surface-alt);cursor:pointer;padding:0;text-align:left;width:100%}
 .hero-img img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.hero-art{width:100%;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 24px;background:color-mix(in srgb, var(--cat) 13%, var(--surface))}
+.hero-art .qmark,.card-art .qmark,.detail-art .qmark{font-family:Georgia,serif;font-size:52px;line-height:.5;color:var(--cat);margin-bottom:18px}
+.hero-art .qtext{font-family:Georgia,serif;font-size:clamp(22px,4.5vw,30px);line-height:1.25}
 .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .hero h1{font-family:Georgia,serif;font-weight:400;font-size:34px;line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
 @media(min-width:760px){.hero h1{font-size:44px}}
@@ -72,6 +75,9 @@ button{min-height:40px}
 .card{position:relative}
 .card-main{width:100%;padding:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface);cursor:pointer;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.04)}
 .card-main img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--surface-alt)}
+.card-art{width:100%;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px 16px;background:color-mix(in srgb, var(--cat) 13%, var(--surface));border-bottom:1px solid var(--border)}
+.card-art .qmark{font-size:40px;margin-bottom:12px}
+.card-art .qtext{font-family:Georgia,serif;font-size:18px;line-height:1.3}
 .card-body{padding:10px 11px 11px}
 .card-date{font-weight:700;font-size:13px;line-height:1.2}
 .card-cat{font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px;margin-top:3px}
@@ -105,6 +111,10 @@ button{min-height:40px}
 .toggle button.active{background:var(--surface);box-shadow:0 1px 6px rgba(0,0,0,.12);color:var(--text)}
 .detail-img{width:100%;border-radius:16px;margin-top:12px;display:block;background:var(--surface-alt)}
 .detail-img.story{max-height:58dvh;object-fit:contain}
+.detail-art{width:100%;aspect-ratio:4/5;border-radius:16px;margin-top:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:34px 26px;background:color-mix(in srgb, var(--cat) 13%, var(--surface));border:1px solid var(--border)}
+.detail-art.story{aspect-ratio:9/16;max-height:58dvh}
+.detail-art .qmark{font-size:48px;margin-bottom:16px}
+.detail-art .qtext{font-family:Georgia,serif;font-size:clamp(19px,4.5vw,25px);line-height:1.3}
 .dl{display:grid;gap:8px;margin-top:14px;font-size:14px}
 .dl div{display:flex;gap:10px}.dl dt{width:96px;flex:none;color:var(--dim)} .dl dd{margin:0}
 .empty{padding:28px 12px;text-align:center;color:var(--dim);border:1px dashed var(--border);border-radius:16px;margin-top:12px;background:var(--surface)}
@@ -127,7 +137,7 @@ button{min-height:40px}
   <!-- Hero: latest -->
   <section class="hero" aria-label="Latest quote">
     <button class="hero-img" id="heroOpen" aria-label="Open latest quote details">
-      <img src="images/img-001.webp" alt="Quote card for Dec 3: My to-do list and I have an understanding — northern lights over a snowy valley">
+      <span class="hero-art" style="--cat:var(--fun)"><span class="qmark">“</span><span class="qtext">My to-do list and I have an understanding: I write it, it ignores me.</span></span>
     </button>
     <div>
       <div class="kicker">Latest quote · Thu, Dec 3</div>
@@ -138,12 +148,12 @@ button{min-height:40px}
         <span class="chip">Morning quote</span>
       </div>
       <div class="actions">
-        <button class="btn btn-primary" id="heroDetailBtn">View both cards</button>
+        <button class="btn btn-primary" id="heroDetailBtn">View both sizes</button>
         <button class="fav-btn" id="heroFav" aria-label="Save latest quote as favorite" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
         </button>
       </div>
-      <p class="meta" style="margin-top:12px">Tap any card below to see its feed (4:5) and story (9:16) versions side by side.</p>
+      <p class="meta" style="margin-top:12px">Tap any card below to see it in feed (4:5) and story (9:16) sizes.</p>
     </div>
   </section>
 
@@ -179,7 +189,7 @@ button{min-height:40px}
       <div class="step"><b>For Google Play</b><p>This public page is the one a Trusted Web Activity wraps. Packaging uses PWABuilder / Bubblewrap — no rewrite of the gallery.</p></div>
     </div>
     <ul class="checklist">
-      <li><span class="check">✓</span><span><b>Ready in this build:</b> public gallery, real artwork for all 28 cards, app icon, description and screenshots can be taken straight from this page.</span></li>
+      <li><span class="check">✓</span><span><b>Ready in this build:</b> public gallery, all 28 quotes as text cards, description and screenshots can be taken straight from this page.</span></li>
       <li><span class="check">1</span><span><b>You do:</b> create a Google Play developer account ($25 one-time) and verify with government ID.</span></li>
       <li><span class="check">2</span><span><b>You gather:</b> 12 testers for the required 14-day closed test for new personal accounts.</span></li>
       <li><span class="check">3</span><span><b>Then:</b> wrap this page, upload the listing, and add a simple privacy policy page (this gallery collects no personal data).</span></li>
@@ -188,7 +198,7 @@ button{min-height:40px}
 
   <section class="section" aria-labelledby="about-h">
     <h2 id="about-h">About this collection</h2>
-    <p>Every card here was posted as a daily Quote of the Day — first once a day, then twice a day from Nov 23. Each quote has two artworks: a 4:5 feed card and a 9:16 story card, with a fresh background scene every time. Special weeks are labelled — Thanksgiving, Black Friday, Small Business Saturday, Cyber Sunday, Cyber Monday and Giving Tuesday.</p>
+    <p>Every card here was posted as a daily Quote of the Day — first once a day, then twice a day from Nov 23. Each quote is shown as a text card in 4:5 feed and 9:16 story sizes, with a fresh background scene named every time. Special weeks are labelled — Thanksgiving, Black Friday, Small Business Saturday, Cyber Sunday, Cyber Monday and Giving Tuesday.</p>
     <p style="margin-top:10px">Follow for more: <b style="color:var(--text)">@thomas.d.pelletier</b> on Instagram and Threads. Every post ends with “If you want daily Quotes Of The Day, don't forget to follow for more!”</p>
   </section>
 
@@ -214,14 +224,13 @@ button{min-height:40px}
       <button id="tabFeed" class="active">Feed card · 4:5</button>
       <button id="tabStory">Story card · 9:16</button>
     </div>
-    <img id="mImg" class="detail-img" alt="">
+    <div id="mImg" class="detail-art" role="img" aria-label=""></div>
     <dl class="dl">
       <div><dt>Background</dt><dd id="mBg"></dd></div>
       <div><dt>Posted to</dt><dd id="mPosted"></dd></div>
       <div><dt>Slot</dt><dd id="mSlot"></dd></div>
     </dl>
     <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
-      <a class="btn" id="mDownload" download style="text-decoration:none;display:inline-flex;align-items:center">Download this card</a>
       <button class="btn" id="mCopy">Copy quote text</button>
       <span class="meta" id="mCopied" style="align-self:center"></span>
     </div>
@@ -302,7 +311,7 @@ function render(){
     var fav=favorites.has(q.id);
     html+='<li class="card">'
       +'<button class="card-main" data-open="'+q.id+'" aria-label="Open quote from '+fmt(q.date)+': '+q.text.replace(/"/g,'&quot;')+'">'
-      +'<img loading="lazy" src="'+q.feed+'" alt="Quote card for '+fmt(q.date)+': '+q.text.replace(/"/g,'&quot;')+'">'
+      +'<span class="card-art" style="--cat:'+DOT[q.category]+'"><span class="qmark">“</span><span class="qtext">“'+q.text+'”</span></span>'
       +'<span class="card-body" style="display:block"><span class="card-date">'+fmt(q.date)+(q.slot===2?' · Midday':'')+'</span>'
       +'<span class="card-cat"><span class="dot" style="background:'+DOT[q.category]+'"></span>'+LABEL[q.category]+(q.theme?' · '+q.theme:'')+'</span>'
       +'<span class="card-quote">“'+q.text+'”</span></span></button>'
@@ -337,11 +346,11 @@ function updateModal(){
   document.getElementById("mSlot").textContent=selected.slot===1?"Quote 1 — morning":"Quote 2 — midday";
   document.getElementById("tabFeed").classList.toggle("active", viewMode==="feed");
   document.getElementById("tabStory").classList.toggle("active", viewMode==="story");
-  var img=document.getElementById("mImg");
-  img.src= viewMode==="feed"?selected.feed:selected.story;
-  img.alt=(viewMode==="feed"?"Feed":"Story")+" card: "+selected.text;
-  img.className="detail-img"+(viewMode==="story"?" story":"");
-  document.getElementById("mDownload").href= viewMode==="feed"?selected.feed:selected.story;
+  var panel=document.getElementById("mImg");
+  panel.innerHTML='<span class="qmark">“</span><span class="qtext">“'+selected.text+'”</span>';
+  panel.setAttribute("aria-label",(viewMode==="feed"?"Feed":"Story")+" card: "+selected.text);
+  panel.className="detail-art"+(viewMode==="story"?" story":"");
+  panel.style.setProperty("--cat", DOT[selected.category]);
   document.getElementById("mCopied").textContent="";
   syncModalFav();
 }
