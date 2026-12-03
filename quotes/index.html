@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fdfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Daily Quotes by Thomas Pelletier — 28 quote cards from Nov 16 to Dec 3, 2026. Motivational, inspirational and funny, with feed and story artwork.">
+<link rel="icon" href="data:,">
+<title>Quotes — Daily Quotes by Thomas</title>
+<style>
+:root{
+  --bg:#fdfaf6; --surface:#ffffff; --surface-alt:#f6efe6; --text:#1c1a17; --dim:#6f6a61; --border:#e9ddd0;
+  --accent:#bc4a1f; --accent-soft:#fdeee3; --accent-text:#fff;
+  --mot:#bc4a1f; --insp:#9a741f; --fun:#4f7242;
+  --shadow:0 10px 30px rgba(28,26,23,.08);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#131110; --surface:#1e1b19; --surface-alt:#26221f; --text:#f5efe8; --dim:#aaa198; --border:#332e2a; --accent:#e67e4d; --accent-soft:#2e211b; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-system,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input{font:inherit}
+button{min-height:40px}
+.serif{font-family:Georgia, "Times New Roman", serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:14px 0 10px;border-bottom:1px solid var(--border)}
+.topbar .handle{font-weight:700;letter-spacing:-.02em}
+.topbar .handle span{color:var(--accent)}
+.meta{font-size:13px;color:var(--dim)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 12px;font-size:13px}
+.stat b{font-size:14px}
+/* Hero */
+.hero{display:grid;gap:18px;margin-top:18px}
+@media(min-width:760px){.hero{grid-template-columns:1.05fr .95fr;align-items:center;gap:28px}}
+.hero-img{border-radius:22px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:var(--surface-alt);cursor:pointer;padding:0;text-align:left;width:100%}
+.hero-img img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:34px;line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+@media(min-width:760px){.hero h1{font-size:44px}}
+.hero p.lead{color:var(--dim);font-size:16px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);border:1px solid var(--border);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border-radius:999px;padding:10px 16px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;min-height:44px}
+.btn-primary{background:var(--accent);color:#fff;border-color:transparent}
+.btn:active{transform:scale(.98)}
+.fav-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);cursor:pointer;color:var(--dim);flex:none}
+.fav-btn[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft)}
+.fav-btn svg{width:20px;height:20px}
+/* Controls */
+.controls{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);padding:14px 0 10px;margin-top:26px;border-bottom:1px solid var(--border)}
+.search-row{display:flex;gap:8px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:0 14px}
+.search input{border:0;outline:0;background:transparent;width:100%;padding:11px 0;color:var(--text);font-size:16px}
+.search input::placeholder{color:var(--dim)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fbtn{border-radius:999px;padding:8px 13px;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-weight:600;font-size:14px;min-height:40px}
+.fbtn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.result-line{font-size:13px;color:var(--dim);margin:12px 2px 0}
+/* Grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;list-style:none;padding:0}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{position:relative}
+.card-main{width:100%;padding:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface);cursor:pointer;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.card-main img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--surface-alt)}
+.card-body{padding:10px 11px 11px}
+.card-date{font-weight:700;font-size:13px;line-height:1.2}
+.card-cat{font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px;margin-top:3px}
+.card-quote{font-size:12.5px;color:var(--dim);line-height:1.35;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .fav-wrap{position:absolute;top:8px;right:8px}
+.card .fav-btn{width:38px;height:38px;min-height:38px;box-shadow:0 4px 14px rgba(0,0,0,.14);background:color-mix(in srgb, var(--surface) 92%, transparent)}
+/* Sections */
+.section{margin-top:36px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px}
+.section h2{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px;letter-spacing:-.02em}
+.section p{color:var(--dim);margin:0}
+.steps{display:grid;gap:12px;margin-top:14px}
+@media(min-width:700px){.steps{grid-template-columns:1fr 1fr 1fr}}
+.step{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--bg)}
+.step b{display:block;margin-bottom:4px}
+.step p{font-size:14px}
+.checklist{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:14px}
+.check{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none;margin-top:1px}
+.footer{margin-top:22px;text-align:center;color:var(--dim);font-size:13px;line-height:1.6}
+/* Modal */
+.modal{position:fixed;inset:0;z-index:50;display:none}
+.modal.open{display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:640px){.modal.open{align-items:center;padding:16px}}
+.backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.sheet{position:relative;background:var(--surface);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 22px}
+@media(min-width:640px){.sheet{border-radius:22px}}
+.sheet-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sheet h2{font-family:Georgia,serif;font-weight:400;font-size:26px;line-height:1.15;margin:6px 0 0}
+.toggle{display:inline-flex;background:var(--surface-alt);border:1px solid var(--border);border-radius:999px;padding:3px;margin-top:14px}
+.toggle button{border:0;background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;min-height:36px}
+.toggle button.active{background:var(--surface);box-shadow:0 1px 6px rgba(0,0,0,.12);color:var(--text)}
+.detail-img{width:100%;border-radius:16px;margin-top:12px;display:block;background:var(--surface-alt)}
+.detail-img.story{max-height:58dvh;object-fit:contain}
+.dl{display:grid;gap:8px;margin-top:14px;font-size:14px}
+.dl div{display:flex;gap:10px}.dl dt{width:96px;flex:none;color:var(--dim)} .dl dd{margin:0}
+.empty{padding:28px 12px;text-align:center;color:var(--dim);border:1px dashed var(--border);border-radius:16px;margin-top:12px;background:var(--surface)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="handle">Daily Quotes <span>· Thomas</span></div>
+    <div class="meta">@thomas.d.pelletier &nbsp;·&nbsp; Threads &amp; Instagram</div>
+  </header>
+
+  <div class="stats" aria-label="Collection stats">
+    <span class="stat"><b>28</b> quotes</span>
+    <span class="stat">Nov 16 — Dec 3, 2026</span>
+    <span class="stat">10 motivational · 9 inspirational · 9 funny</span>
+  </div>
+
+  <!-- Hero: latest -->
+  <section class="hero" aria-label="Latest quote">
+    <button class="hero-img" id="heroOpen" aria-label="Open latest quote details">
+      <img src="images/img-001.webp" alt="Quote card for Dec 3: My to-do list and I have an understanding — northern lights over a snowy valley">
+    </button>
+    <div>
+      <div class="kicker">Latest quote · Thu, Dec 3</div>
+      <h1>“My to-do list and I have an understanding: I write it, it ignores me.”</h1>
+      <p class="lead">Northern lights dancing over a quiet snowy valley. Posted to Threads in the morning — the newest card in the collection.</p>
+      <div class="chips">
+        <span class="chip"><span class="dot" style="background:var(--fun)"></span> Funny</span>
+        <span class="chip">Morning quote</span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="heroDetailBtn">View both cards</button>
+        <button class="fav-btn" id="heroFav" aria-label="Save latest quote as favorite" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </button>
+      </div>
+      <p class="meta" style="margin-top:12px">Tap any card below to see its feed (4:5) and story (9:16) versions side by side.</p>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <div class="controls" id="browse">
+    <div class="search-row">
+      <label class="search" for="q">
+        <span aria-hidden="true">⌕</span>
+        <input id="q" type="search" placeholder="Search quotes, scenes, themes…" autocomplete="off">
+      </label>
+      <button class="btn" id="clearBtn" style="display:none">Clear</button>
+    </div>
+    <div class="filters" role="group" aria-label="Filter quotes">
+      <button class="fbtn active" data-filter="all">All · 28</button>
+      <button class="fbtn" data-filter="motivational">Motivational · 10</button>
+      <button class="fbtn" data-filter="inspirational">Inspirational · 9</button>
+      <button class="fbtn" data-filter="funny">Funny · 9</button>
+      <button class="fbtn" data-filter="favorites">♥ Favorites · <span id="favCount">0</span></button>
+    </div>
+    <p class="result-line" id="resultLine">28 quotes — newest first. One a day Nov 16–22, two a day from Nov 23.</p>
+  </div>
+
+  <ul class="grid" id="grid"></ul>
+  <div class="empty" id="empty" style="display:none">No quotes match that search. Try a different word, or clear the filter.</div>
+
+  <!-- Install / Play Store -->
+  <section class="section" aria-labelledby="install-h">
+    <h2 id="install-h">Use it like an app</h2>
+    <p>This page is built to live on your home screen now, and to become the public page for a Play Store listing next.</p>
+    <div class="steps">
+      <div class="step"><b>On Android — home screen</b><p>Open in Chrome → ⋮ menu → “Add to Home screen” → Add. It opens full-screen with its own icon.</p></div>
+      <div class="step"><b>On iPhone — home screen</b><p>Open in Safari → Share → “Add to Home Screen”. Same full-screen app feel, no store needed.</p></div>
+      <div class="step"><b>For Google Play</b><p>This public page is the one a Trusted Web Activity wraps. Packaging uses PWABuilder / Bubblewrap — no rewrite of the gallery.</p></div>
+    </div>
+    <ul class="checklist">
+      <li><span class="check">✓</span><span><b>Ready in this build:</b> public gallery, real artwork for all 28 cards, app icon, description and screenshots can be taken straight from this page.</span></li>
+      <li><span class="check">1</span><span><b>You do:</b> create a Google Play developer account ($25 one-time) and verify with government ID.</span></li>
+      <li><span class="check">2</span><span><b>You gather:</b> 12 testers for the required 14-day closed test for new personal accounts.</span></li>
+      <li><span class="check">3</span><span><b>Then:</b> wrap this page, upload the listing, and add a simple privacy policy page (this gallery collects no personal data).</span></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="about-h">
+    <h2 id="about-h">About this collection</h2>
+    <p>Every card here was posted as a daily Quote of the Day — first once a day, then twice a day from Nov 23. Each quote has two artworks: a 4:5 feed card and a 9:16 story card, with a fresh background scene every time. Special weeks are labelled — Thanksgiving, Black Friday, Small Business Saturday, Cyber Sunday, Cyber Monday and Giving Tuesday.</p>
+    <p style="margin-top:10px">Follow for more: <b style="color:var(--text)">@thomas.d.pelletier</b> on Instagram and Threads. Every post ends with “If you want daily Quotes Of The Day, don't forget to follow for more!”</p>
+  </section>
+
+  <p class="footer">Daily Quotes by Thomas Pelletier · Nov 16 – Dec 3, 2026 · 28 cards<br>Feed cards are 4:5 portrait · Story cards are 9:16</p>
+</div>
+
+<!-- Detail modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Quote details">
+  <div class="backdrop" id="backdrop"></div>
+  <div class="sheet" role="document">
+    <div class="sheet-head">
+      <div>
+        <div class="meta" id="mDate"></div>
+        <h2 id="mText"></h2>
+        <div class="chips" id="mChips" style="margin-top:10px"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex:none">
+        <button class="fav-btn" id="mFav" aria-label="Toggle favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+        <button class="fav-btn" id="mClose" aria-label="Close" style="font-size:20px;line-height:1">×</button>
+      </div>
+    </div>
+    <div class="toggle" role="group" aria-label="Card version">
+      <button id="tabFeed" class="active">Feed card · 4:5</button>
+      <button id="tabStory">Story card · 9:16</button>
+    </div>
+    <img id="mImg" class="detail-img" alt="">
+    <dl class="dl">
+      <div><dt>Background</dt><dd id="mBg"></dd></div>
+      <div><dt>Posted to</dt><dd id="mPosted"></dd></div>
+      <div><dt>Slot</dt><dd id="mSlot"></dd></div>
+    </dl>
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+      <a class="btn" id="mDownload" download style="text-decoration:none;display:inline-flex;align-items:center">Download this card</a>
+      <button class="btn" id="mCopy">Copy quote text</button>
+      <span class="meta" id="mCopied" style="align-self:center"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+var QUOTES = [
+{id:26,date:"2026-12-03",slot:1,category:"funny",text:"My to-do list and I have an understanding: I write it, it ignores me.",background:"northern lights dancing over a quiet snowy valley",theme:null,feed:"images/img-001.webp",story:"images/img-002.webp",threads:true,instagram:false},
+{id:24,date:"2026-12-02",slot:2,category:"inspirational",text:"Your story isn't finished — the best chapters are still ahead.",background:"wildflower meadow in soft morning light",theme:null,feed:"images/img-003.webp",story:"images/img-004.webp",threads:true,instagram:true},
+{id:25,date:"2026-12-02",slot:1,category:"motivational",text:"Every sunrise is a second chance to try again.",background:"canyon at sunset with warm golden light and layered red rock formations",theme:null,feed:"images/img-005.webp",story:"images/img-006.webp",threads:true,instagram:true},
+{id:27,date:"2026-12-01",slot:2,category:"funny",text:"Giving Tuesday: where your cart is empty, but your heart is full.",background:"an empty shopping cart with a big red heart balloon floating above it",theme:"Giving Tuesday",feed:"images/img-007.webp",story:"images/img-008.webp",threads:true,instagram:true},
+{id:28,date:"2026-12-01",slot:1,category:"inspirational",text:"Kindness is the one gift that grows every time you give it away.",background:"volunteers packing donation boxes in a bright community hall",theme:"Giving Tuesday",feed:"images/img-009.webp",story:"images/img-010.webp",threads:true,instagram:true},
+{id:23,date:"2026-11-30",slot:2,category:"funny",text:"Cyber Monday: where 'add to cart' is my love language.",background:"tropical beach with palm shadows and turquoise water",theme:"Cyber Monday",feed:"images/img-011.webp",story:"images/img-012.webp",threads:true,instagram:true},
+{id:18,date:"2026-11-30",slot:1,category:"motivational",text:"Don't just scroll past your dreams — click, commit, and go get them.",background:"mountain lake at sunrise with soft mist",theme:"Cyber Monday",feed:"images/img-013.webp",story:"images/img-014.webp",threads:true,instagram:true},
+{id:19,date:"2026-11-29",slot:2,category:"funny",text:"Cyber Sunday: where 'just one more tab' turns into a cart full of deals.",background:"bright modern living room, laptop open with a colourful online storefront, coffee and wrapped gifts nearby",theme:"Cyber Sunday",feed:"images/img-015.webp",story:"images/img-016.webp",threads:true,instagram:true},
+{id:20,date:"2026-11-29",slot:1,category:"motivational",text:"Your next great find is one click away — go get it.",background:"warm living room at dusk, laptop glowing on a coffee table with fairy lights",theme:"Cyber Sunday",feed:"images/img-017.webp",story:"images/img-018.webp",threads:true,instagram:true},
+{id:21,date:"2026-11-28",slot:2,category:"funny",text:"Shop small today — your cart will thank you, and so will Main Street.",background:"sunlit farmers market stalls with colorful produce and handmade goods",theme:"Small Business Saturday",feed:"images/img-019.webp",story:"images/img-020.webp",threads:true,instagram:true},
+{id:22,date:"2026-11-28",slot:1,category:"inspirational",text:"Small shops, big heart — every purchase helps a neighbor's dream grow.",background:"cozy small-town main street with independent shops in morning light",theme:"Small Business Saturday",feed:"images/img-021.webp",story:"images/img-022.webp",threads:true,instagram:true},
+{id:15,date:"2026-11-27",slot:2,category:"funny",text:"Black Friday: where 'just looking' turns into carrying five bags and no regrets.",background:"festive shop windows glowing on a busy evening street",theme:"Black Friday",feed:"images/img-023.webp",story:"images/img-024.webp",threads:true,instagram:true},
+{id:13,date:"2026-11-27",slot:1,category:"motivational",text:"Don't wait for the perfect deal — the best move is the one you make today.",background:"city lights at dusk",theme:"Black Friday",feed:"images/img-025.webp",story:"images/img-026.webp",threads:true,instagram:true},
+{id:16,date:"2026-11-26",slot:2,category:"funny",text:"Thanksgiving is the one day loosening your belt before dinner counts as planning ahead.",background:"friends sharing a meal around a candlelit table at dusk",theme:"Thanksgiving",feed:"images/img-027.webp",story:"images/img-028.webp",threads:true,instagram:true},
+{id:14,date:"2026-11-26",slot:1,category:"inspirational",text:"Gratitude turns what we have into enough.",background:"golden wheat field at sunset with warm light",theme:"Thanksgiving",feed:"images/img-029.webp",story:"images/img-030.webp",threads:true,instagram:true},
+{id:17,date:"2026-11-25",slot:2,category:"motivational",text:"Climb a little higher today than you did yesterday.",background:"snowy mountain peaks under a clear blue sky",theme:null,feed:"images/img-031.webp",story:"images/img-032.webp",threads:true,instagram:true},
+{id:12,date:"2026-11-25",slot:1,category:"funny",text:"My bed is a magical place where I suddenly remember everything I was supposed to do today.",background:"autumn leaves drifting through a golden forest",theme:null,feed:"images/img-033.webp",story:"images/img-034.webp",threads:true,instagram:true},
+{id:8,date:"2026-11-24",slot:2,category:"inspirational",text:"The stars don't hurry, yet they light the whole night.",background:"starry night sky with soft glowing stars over a quiet calm lake",theme:null,feed:"images/img-035.webp",story:"images/img-036.webp",threads:true,instagram:true},
+{id:10,date:"2026-11-24",slot:1,category:"motivational",text:"You don't need to be ready to begin — beginning is how you get ready.",background:"misty forest with soft morning light through tall pine trees",theme:null,feed:"images/img-037.webp",story:"images/img-038.webp",threads:true,instagram:true},
+{id:7,date:"2026-11-23",slot:2,category:"funny",text:"I told myself I'd start tomorrow — and tomorrow keeps agreeing with me.",background:"hot air balloons drifting over green rolling hills at sunrise",theme:null,feed:"images/img-039.webp",story:"images/img-040.webp",threads:true,instagram:true},
+{id:9,date:"2026-11-23",slot:1,category:"inspirational",text:"You don't need permission to bloom — the light was always yours.",background:"lavender field at golden hour",theme:null,feed:"images/img-041.webp",story:"images/img-042.webp",threads:true,instagram:true},
+{id:6,date:"2026-11-22",slot:1,category:"motivational",text:"Starting is the hardest part — after that, it's just showing up.",background:"desert dunes at golden hour",theme:null,feed:"images/img-043.webp",story:"images/img-044.webp",threads:true,instagram:true},
+{id:11,date:"2026-11-21",slot:1,category:"funny",text:"I'm not lazy. I'm just on energy-saving mode.",background:"cherry blossoms in bloom, petals drifting",theme:null,feed:"images/img-045.webp",story:"images/img-046.webp",threads:true,instagram:true},
+{id:5,date:"2026-11-20",slot:1,category:"inspirational",text:"Even the smallest light is enough to find your way.",background:"sunrise over calm ocean",theme:null,feed:"images/img-047.webp",story:"images/img-048.webp",threads:true,instagram:true},
+{id:1,date:"2026-11-19",slot:1,category:"motivational",text:"Small steps every day still move mountains.",background:"sunrise over misty mountains",theme:null,feed:"images/img-049.webp",story:"images/img-050.webp",threads:true,instagram:true},
+{id:4,date:"2026-11-18",slot:1,category:"funny",text:"Adulting is just Googling how to do everything, forever.",background:"bright rainbow confetti gradient",theme:null,feed:"images/img-051.webp",story:"images/img-052.webp",threads:true,instagram:true},
+{id:3,date:"2026-11-17",slot:1,category:"inspirational",text:"You don't have to see the whole sky to know the sun is rising.",background:"sunrise over calm ocean",theme:null,feed:"images/img-053.webp",story:"images/img-054.webp",threads:true,instagram:true},
+{id:2,date:"2026-11-16",slot:1,category:"motivational",text:"Your future self is counting on the choices you make today.",background:"sunrise over misty mountains",theme:null,feed:"images/img-055.webp",story:"images/img-056.webp",threads:true,instagram:true}
+];
+var LABEL={motivational:"Motivational",inspirational:"Inspirational",funny:"Funny"};
+var DOT={motivational:"var(--mot)",inspirational:"var(--insp)",funny:"var(--fun)"};
+var favorites=new Set();
+var filter="all", search="", selected=null, viewMode="feed";
+
+function fmt(iso){var d=new Date(iso+"T12:00:00");return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});}
+function fmtLong(iso){var d=new Date(iso+"T12:00:00");return d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});}
+function heartSVG(filled){return '<svg viewBox="0 0 24 24" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';}
+
+function visibleQuotes(){
+  var needle=search.trim().toLowerCase();
+  return QUOTES.filter(function(q){
+    if(filter==="favorites" && !favorites.has(q.id)) return false;
+    if(filter!=="all" && filter!=="favorites" && q.category!==filter) return false;
+    if(needle && q.text.toLowerCase().indexOf(needle)===-1 && q.background.toLowerCase().indexOf(needle)===-1 && ((q.theme||"").toLowerCase().indexOf(needle)===-1)) return false;
+    return true;
+  });
+}
+function render(){
+  var list=visibleQuotes();
+  var filtering = filter!=="all" || search.trim().length>0;
+  var grid=document.getElementById("grid");
+  var empty=document.getElementById("empty");
+  var line=document.getElementById("resultLine");
+  document.getElementById("favCount").textContent=favorites.size;
+  // hero fav sync
+  var heroFav=document.getElementById("heroFav");
+  var isFav=favorites.has(26);
+  heroFav.setAttribute("aria-pressed", isFav?"true":"false");
+  heroFav.innerHTML=heartSVG(isFav);
+  if(filtering){
+    line.textContent=list.length+(list.length===1?" quote matches":" quotes match")+(filter==="favorites"?" in Favorites":"")+(search.trim()?' for “'+search.trim()+'”':"");
+  } else {
+    line.textContent="28 quotes — newest first. One a day Nov 16–22, two a day from Nov 23.";
+  }
+  document.getElementById("clearBtn").style.display = search.trim() ? "" : "none";
+  if(list.length===0){ grid.innerHTML=""; empty.style.display="block"; empty.textContent = filter==="favorites" ? "No favorites yet — tap the heart on any quote to keep it here." : "No quotes match that search. Try a different word, or clear the filter."; return; }
+  empty.style.display="none";
+  var html="";
+  list.forEach(function(q){
+    var fav=favorites.has(q.id);
+    html+='<li class="card">'
+      +'<button class="card-main" data-open="'+q.id+'" aria-label="Open quote from '+fmt(q.date)+': '+q.text.replace(/"/g,'&quot;')+'">'
+      +'<img loading="lazy" src="'+q.feed+'" alt="Quote card for '+fmt(q.date)+': '+q.text.replace(/"/g,'&quot;')+'">'
+      +'<span class="card-body" style="display:block"><span class="card-date">'+fmt(q.date)+(q.slot===2?' · Midday':'')+'</span>'
+      +'<span class="card-cat"><span class="dot" style="background:'+DOT[q.category]+'"></span>'+LABEL[q.category]+(q.theme?' · '+q.theme:'')+'</span>'
+      +'<span class="card-quote">“'+q.text+'”</span></span></button>'
+      +'<span class="fav-wrap"><button class="fav-btn" data-fav="'+q.id+'" aria-pressed="'+(fav?'true':'false')+'" aria-label="'+(fav?'Remove from favorites':'Save as favorite')+'">'+heartSVG(fav)+'</button></span>'
+      +'</li>';
+  });
+  grid.innerHTML=html;
+  // wire
+  grid.querySelectorAll("[data-open]").forEach(function(b){ b.addEventListener("click",function(){ openDetail(parseInt(b.getAttribute("data-open"),10)); }); });
+  grid.querySelectorAll("[data-fav]").forEach(function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); toggleFav(parseInt(b.getAttribute("data-fav"),10)); }); });
+}
+function toggleFav(id){ if(favorites.has(id)) favorites.delete(id); else favorites.add(id); render(); if(selected && selected.id===id) syncModalFav(); }
+function syncModalFav(){ var b=document.getElementById("mFav"); var fav=favorites.has(selected.id); b.setAttribute("aria-pressed", fav?"true":"false"); b.innerHTML=heartSVG(fav); b.style.color=fav?"var(--accent)":"var(--dim)"; }
+
+function openDetail(id){
+  selected=QUOTES.find(function(q){return q.id===id;}); if(!selected) return;
+  viewMode="feed"; updateModal();
+  document.getElementById("modal").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closeDetail(){ document.getElementById("modal").classList.remove("open"); document.body.style.overflow=""; selected=null; }
+function updateModal(){
+  if(!selected) return;
+  document.getElementById("mDate").textContent=fmtLong(selected.date)+" · "+(selected.slot===1?"Morning quote":"Midday quote");
+  document.getElementById("mText").textContent="“"+selected.text+"”";
+  var chips='<span class="chip"><span class="dot" style="background:'+DOT[selected.category]+'"></span>'+LABEL[selected.category]+'</span>';
+  if(selected.theme) chips+='<span class="chip">'+selected.theme+'</span>';
+  document.getElementById("mChips").innerHTML=chips;
+  document.getElementById("mBg").textContent=selected.background;
+  var posted=[]; if(selected.threads) posted.push("Threads"); if(selected.instagram) posted.push("Instagram feed & story");
+  document.getElementById("mPosted").textContent=posted.length?posted.join(" · "):"Threads (Instagram pending for Dec 3)";
+  document.getElementById("mSlot").textContent=selected.slot===1?"Quote 1 — morning":"Quote 2 — midday";
+  document.getElementById("tabFeed").classList.toggle("active", viewMode==="feed");
+  document.getElementById("tabStory").classList.toggle("active", viewMode==="story");
+  var img=document.getElementById("mImg");
+  img.src= viewMode==="feed"?selected.feed:selected.story;
+  img.alt=(viewMode==="feed"?"Feed":"Story")+" card: "+selected.text;
+  img.className="detail-img"+(viewMode==="story"?" story":"");
+  document.getElementById("mDownload").href= viewMode==="feed"?selected.feed:selected.story;
+  document.getElementById("mCopied").textContent="";
+  syncModalFav();
+}
+
+document.querySelectorAll(".fbtn").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".fbtn").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active"); filter=b.getAttribute("data-filter"); render();
+  });
+});
+document.getElementById("q").addEventListener("input",function(e){ search=e.target.value; render(); });
+document.getElementById("clearBtn").addEventListener("click",function(){ search=""; document.getElementById("q").value=""; render(); });
+document.getElementById("heroOpen").addEventListener("click",function(){ openDetail(26); });
+document.getElementById("heroDetailBtn").addEventListener("click",function(){ openDetail(26); });
+document.getElementById("heroFav").addEventListener("click",function(){ toggleFav(26); });
+document.getElementById("backdrop").addEventListener("click", closeDetail);
+document.getElementById("mClose").addEventListener("click", closeDetail);
+document.getElementById("mFav").addEventListener("click",function(){ if(selected) toggleFav(selected.id); });
+document.getElementById("tabFeed").addEventListener("click",function(){ viewMode="feed"; updateModal(); });
+document.getElementById("tabStory").addEventListener("click",function(){ viewMode="story"; updateModal(); });
+document.getElementById("mCopy").addEventListener("click",function(){
+  if(!selected) return;
+  var txt=selected.text;
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ document.getElementById("mCopied").textContent="Copied ✓"; }); }
+  else { document.getElementById("mCopied").textContent=txt; }
+});
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDetail(); });
+render();
+</script>
+</body>
+</html>
