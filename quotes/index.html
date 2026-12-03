@@ -166,7 +166,6 @@ button{min-height:40px}
       </label>
       <button class="btn" id="clearBtn" style="display:none">Clear</button>
     </div>
-    <p class="result-line" id="resultLine">28 quotes — newest first. One a day Nov 16–22, two a day from Nov 23.</p>
   </div>
 
   <ul class="grid" id="grid"></ul>
@@ -283,10 +282,12 @@ function render(){
   var isFav=favorites.has(26);
   heroFav.setAttribute("aria-pressed", isFav?"true":"false");
   heroFav.innerHTML=heartSVG(isFav);
-  if(filtering){
-    line.textContent=list.length+(list.length===1?" quote matches":" quotes match")+(filter==="favorites"?" in Favorites":"")+(search.trim()?' for “'+search.trim()+'”':"");
-  } else {
-    line.textContent="28 quotes — newest first. One a day Nov 16–22, two a day from Nov 23.";
+  if(line){
+    if(filtering){
+      line.textContent=list.length+(list.length===1?" quote matches":" quotes match")+(filter==="favorites"?" in Favorites":"")+(search.trim()?' for “'+search.trim()+'”':"");
+    } else {
+      line.textContent="28 quotes — newest first. One a day Nov 16–22, two a day from Nov 23.";
+    }
   }
   document.getElementById("clearBtn").style.display = search.trim() ? "" : "none";
   if(list.length===0){ grid.innerHTML=""; empty.style.display="block"; empty.textContent = filter==="favorites" ? "No favorites yet — tap the heart on any quote to keep it here." : "No quotes match that search. Try a different word, or clear the filter."; return; }
