@@ -59,7 +59,7 @@ button{min-height:40px}
 .fav-btn[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft)}
 .fav-btn svg{width:20px;height:20px}
 /* Controls */
-.controls{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);padding:14px 0 10px;margin-top:26px;border-bottom:1px solid var(--border)}
+.search-top{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--border)}
 .search-row{display:flex;gap:8px}
 .search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:0 14px}
 .search input{border:0;outline:0;background:transparent;width:100%;padding:11px 0;color:var(--text);font-size:16px}
@@ -128,19 +128,30 @@ button{min-height:40px}
     <div class="meta"><a href="https://www.instagram.com/thomas.d.pelletier" target="_blank" rel="noopener">Instagram: @thomas.d.pelletier</a> &nbsp;·&nbsp; <a href="https://www.threads.net/@thomas.d.pelletier" target="_blank" rel="noopener">Threads: @thomas.d.pelletier</a></div>
   </header>
 
+  <!-- Search: top of page, sticks while scrolling through quotes -->
+  <div class="search-top">
+    <div class="search-row">
+      <label class="search" for="q">
+        <span aria-hidden="true">⌕</span>
+        <input id="q" type="search" placeholder="Search quotes, scenes, themes…" autocomplete="off">
+      </label>
+      <button class="btn" id="clearBtn" style="display:none">Clear</button>
+    </div>
+  </div>
+
   <div class="stats" aria-label="Collection stats">
     <span class="stat"><b>28</b> quotes</span>
     <span class="stat">Nov 16 — Dec 3, 2026</span>
     <span class="stat">10 motivational · 9 inspirational · 9 funny</span>
   </div>
 
-  <!-- Hero: latest -->
-  <section class="hero" aria-label="Latest quote">
-    <button class="hero-img" id="heroOpen" aria-label="Open latest quote details">
+  <!-- Quote of the Day -->
+  <section class="hero" aria-label="Quote of the day">
+    <button class="hero-img" id="heroOpen" aria-label="Open quote of the day details">
       <span class="hero-art" style="--cat:var(--fun)"><span class="qmark">“</span><span class="qtext">My to-do list and I have an understanding: I write it, it ignores me.</span></span>
     </button>
     <div>
-      <div class="kicker">Latest quote · Thu, Dec 3</div>
+      <div class="kicker">Quote of the Day · Thu, Dec 3</div>
       <h1>“My to-do list and I have an understanding: I write it, it ignores me.”</h1>
       <p class="lead">Northern lights dancing over a quiet snowy valley. Posted to Threads in the morning — the newest card in the collection.</p>
       <div class="chips">
@@ -156,17 +167,6 @@ button{min-height:40px}
       <p class="meta" style="margin-top:12px">Tap any card below to see it in feed (4:5) and story (9:16) sizes.</p>
     </div>
   </section>
-
-  <!-- Controls -->
-  <div class="controls" id="browse">
-    <div class="search-row">
-      <label class="search" for="q">
-        <span aria-hidden="true">⌕</span>
-        <input id="q" type="search" placeholder="Search quotes, scenes, themes…" autocomplete="off">
-      </label>
-      <button class="btn" id="clearBtn" style="display:none">Clear</button>
-    </div>
-  </div>
 
   <ul class="grid" id="grid"></ul>
   <div class="empty" id="empty" style="display:none">No quotes match that search. Try a different word, or clear the filter.</div>
