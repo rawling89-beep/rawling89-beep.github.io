@@ -1,7 +1,7 @@
 {
-  "name": "Quotes \u2014 Daily Quotes",
-  "short_name": "Quotes",
-  "description": "Daily inspirational, motivational and funny quote cards from @thomas.d.pelletier on Instagram and Threads.",
+  "name": "Quotes Of The Day",
+  "short_name": "Quotes Of The Day",
+  "description": "Quotes Of The Day — inspirational, motivational and funny quote cards from @thomas.d.pelletier on Instagram and Threads.",
   "start_url": "https://rawling89-beep.github.io/quotes/",
   "scope": "https://rawling89-beep.github.io/quotes/",
   "display": "standalone",
