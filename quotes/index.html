@@ -166,13 +166,6 @@ button{min-height:40px}
       </label>
       <button class="btn" id="clearBtn" style="display:none">Clear</button>
     </div>
-    <div class="filters" role="group" aria-label="Filter quotes">
-      <button class="fbtn active" data-filter="all">All · 28</button>
-      <button class="fbtn" data-filter="motivational">Motivational · 10</button>
-      <button class="fbtn" data-filter="inspirational">Inspirational · 9</button>
-      <button class="fbtn" data-filter="funny">Funny · 9</button>
-      <button class="fbtn" data-filter="favorites">♥ Favorites · <span id="favCount">0</span></button>
-    </div>
     <p class="result-line" id="resultLine">28 quotes — newest first. One a day Nov 16–22, two a day from Nov 23.</p>
   </div>
 
@@ -284,7 +277,7 @@ function render(){
   var grid=document.getElementById("grid");
   var empty=document.getElementById("empty");
   var line=document.getElementById("resultLine");
-  document.getElementById("favCount").textContent=favorites.size;
+  var fc=document.getElementById("favCount"); if(fc) fc.textContent=favorites.size;
   // hero fav sync
   var heroFav=document.getElementById("heroFav");
   var isFav=favorites.has(26);
