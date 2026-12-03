@@ -1,4 +1,4 @@
-# Quotes — @thomas.d.pelletier
+# Quotes Of The Day — @thomas.d.pelletier
 
 Daily quote cards (motivational, inspirational, funny) posted to Threads and
 Instagram, collected in one gallery.
