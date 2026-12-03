@@ -7,9 +7,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fdfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Quotes Of The Day by Thomas Pelletier — 28 quotes from Nov 16 to Dec 3, 2026. Motivational, inspirational and funny, shown as text cards.">
+<meta name="description" content="Quotes Of The Day — 28 quotes from Nov 16 to Dec 3, 2026. Motivational, inspirational and funny, shown as text cards.">
 <link rel="icon" href="data:,">
-<title>Quotes Of The Day — Thomas Pelletier</title>
+<title>Quotes Of The Day</title>
 <style>
 :root{
   --bg:#fdfaf6; --surface:#ffffff; --surface-alt:#f6efe6; --text:#1c1a17; --dim:#6f6a61; --border:#e9ddd0;
@@ -31,6 +31,13 @@ button{min-height:40px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
 .topbar{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:18px 0 12px;border-bottom:1px solid var(--border)}
 .topbar .site-name{font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.socials{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:4px}
+.socials a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);color:var(--text);background:var(--surface);text-decoration:none}
+.socials a svg{width:21px;height:21px;display:block}
+.socials .threads-mark{font-size:23px;font-weight:800;line-height:1}
+.social-inline{display:inline-flex;align-items:center;justify-content:center;vertical-align:-4px}
+.social-inline svg{width:17px;height:17px;display:block}
+.social-inline .threads-mark{font-size:18px;font-weight:800;line-height:1}
 .meta{font-size:13px;color:var(--dim)}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 12px;font-size:13px}
@@ -124,8 +131,10 @@ button{min-height:40px}
 <div class="wrap">
   <header class="topbar">
     <div class="site-name">Quotes Of The Day</div>
-    <div class="meta">by Thomas Pelletier</div>
-    <div class="meta"><a href="https://www.instagram.com/thomas.d.pelletier" target="_blank" rel="noopener">Instagram: @thomas.d.pelletier</a> &nbsp;·&nbsp; <a href="https://www.threads.net/@thomas.d.pelletier" target="_blank" rel="noopener">Threads: @thomas.d.pelletier</a></div>
+    <div class="socials">
+      <a href="https://www.instagram.com/thomas.d.pelletier" target="_blank" rel="noopener" aria-label="Instagram — @thomas.d.pelletier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      <a href="https://www.threads.net/@thomas.d.pelletier" target="_blank" rel="noopener" aria-label="Threads — @thomas.d.pelletier"><span class="threads-mark">@</span></a>
+    </div>
   </header>
 
   <!-- Search: top of page, sticks while scrolling through quotes -->
@@ -177,10 +186,10 @@ button{min-height:40px}
 
   <section class="section" aria-labelledby="about-h">
     <h2 id="about-h">About this collection</h2>
-    <p style="margin-top:10px">Follow for more: <b style="color:var(--text)">@thomas.d.pelletier</b> on <a href="https://www.instagram.com/thomas.d.pelletier" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.threads.net/@thomas.d.pelletier" target="_blank" rel="noopener">Threads</a>. Every post ends with “If you want daily Quotes Of The Day, don't forget to follow for more!”</p>
+    <p style="margin-top:10px">Follow for more: <b style="color:var(--text)">@thomas.d.pelletier</b> on <a class="social-inline" href="https://www.instagram.com/thomas.d.pelletier" target="_blank" rel="noopener" aria-label="Instagram — @thomas.d.pelletier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a> and <a class="social-inline" href="https://www.threads.net/@thomas.d.pelletier" target="_blank" rel="noopener" aria-label="Threads — @thomas.d.pelletier"><span class="threads-mark">@</span></a>. Every post ends with “If you want daily Quotes Of The Day, don't forget to follow for more!”</p>
   </section>
 
-  <p class="footer">Quotes Of The Day by Thomas Pelletier · Nov 16 – Dec 3, 2026 · 28 cards<br>Feed cards are 4:5 portrait · Story cards are 9:16</p>
+  <p class="footer">Quotes Of The Day · Nov 16 – Dec 3, 2026 · 28 cards<br>Feed cards are 4:5 portrait · Story cards are 9:16</p>
 </div>
 
 <!-- Detail modal -->
