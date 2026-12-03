@@ -29,9 +29,8 @@ button,input{font:inherit}
 button{min-height:40px}
 .serif{font-family:Georgia, "Times New Roman", serif}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
-.topbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:14px 0 10px;border-bottom:1px solid var(--border)}
-.topbar .handle{font-weight:700;letter-spacing:-.02em}
-.topbar .handle span{color:var(--accent)}
+.topbar{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:18px 0 12px;border-bottom:1px solid var(--border)}
+.topbar .site-name{font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1.1}
 .meta{font-size:13px;color:var(--dim)}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 12px;font-size:13px}
@@ -124,7 +123,7 @@ button{min-height:40px}
 <body>
 <div class="wrap">
   <header class="topbar">
-    <div class="handle">Daily Quotes <span>· Thomas</span></div>
+    <div class="site-name">Thomas Pelletier</div>
     <div class="meta"><a href="https://www.instagram.com/thomas.d.pelletier" target="_blank" rel="noopener">Instagram: @thomas.d.pelletier</a> &nbsp;·&nbsp; <a href="https://www.threads.net/@thomas.d.pelletier" target="_blank" rel="noopener">Threads: @thomas.d.pelletier</a></div>
   </header>
 
@@ -137,12 +136,6 @@ button{min-height:40px}
       </label>
       <button class="btn" id="clearBtn" style="display:none">Clear</button>
     </div>
-  </div>
-
-  <div class="stats" aria-label="Collection stats">
-    <span class="stat"><b>28</b> quotes</span>
-    <span class="stat">Nov 16 — Dec 3, 2026</span>
-    <span class="stat">10 motivational · 9 inspirational · 9 funny</span>
   </div>
 
   <!-- Quote of the Day -->
